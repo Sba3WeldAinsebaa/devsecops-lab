@@ -7,6 +7,12 @@ app = Flask(__name__)
 AWS_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE"
 DB_PASSWORD = "SuperSecret123!"
 
+def get_db():
+    conn = sqlite3.connect(":memory:", check_same_thread=False)
+    conn.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, role TEXT)")
+    conn.execute("INSERT INTO users (name, role) VALUES ('admin', 'administrator'), ('alice', 'user')")
+    return conn
+
 @app.route("/")
 def index():
     return "Application de test - vulnerable-webapp"
@@ -15,14 +21,9 @@ def index():
 def user():
     # Faille volontaire : injection SQL (détectable par Semgrep)
     name = request.args.get("name", "")
-    conn = sqlite3.connect(":memory:")
+    conn = get_db()
     query = "SELECT * FROM users WHERE name = '" + name + "'"
     return str(conn.execute(query).fetchall())
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-Tout en bas, dans Commit message, tu peux laisser le texte par défaut.
-Clique sur Commit changes.
-
-
-
