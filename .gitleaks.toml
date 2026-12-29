@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "lab-db-password"
+description = "Mot de passe en clair dans le code"
+regex = '''DB_PASSWORD\s*=\s*"[^"]+"'''
+tags = ["password"]
