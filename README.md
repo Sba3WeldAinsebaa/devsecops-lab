@@ -36,3 +36,4 @@ Le même job `abus-pipeline` (branche `attaque-lab`, `.gitlab-ci.yml` inchangé)
 - Après : la ligne du log est `Cg==` (valeur vide).
 
 La seule différence entre les deux tests est la protection de la variable. Le secret n'est plus transmis aux branches non protégées.
+test
