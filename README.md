@@ -9,3 +9,4 @@
 | Images Docker (`alpine:3.20`, `gitlab-ce`, `gitlab-runner`) | Téléchargées sans vérification de digest | Une image compromise ou vulnérable exécutée dans un job |
 | Dépendances Python (`requirements.txt`) | Versions anciennes avant remédiation | Chaîne d'approvisionnement : une bibliothèque vulnérable entre dans l'application |
 | Fichiers du dépôt (`app.py`) | Secrets fictifs en clair | Un lecteur du dépôt obtient les identifiants |
+test
