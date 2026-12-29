@@ -33,3 +33,14 @@ trivy:
   artifacts:
     paths:
       - trivy-report.json
+
+trivy-images:
+  stage: dependencies
+  image:
+    name: aquasec/trivy:latest
+    entrypoint: [""]
+  script:
+    - trivy image --scanners vuln --exit-code 0 --format json --output trivy-images-report.json alpine:3.20
+  artifacts:
+    paths:
+      - trivy-images-report.json
